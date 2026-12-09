@@ -266,8 +266,8 @@ stream exists, the daemon stops producing synthetic local input.
 
 | Control | Action |
 | --- | --- |
-| Left stick | Move pointer |
-| Right stick | Vertical and horizontal scroll |
+| Right stick | Move pointer |
+| Left stick | Vertical and horizontal scroll |
 | A | Left click |
 | Short B | Right click |
 | Hold B for 1 second | Close the focused window |

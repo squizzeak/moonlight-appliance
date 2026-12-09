@@ -476,10 +476,10 @@ async def mouse_loop(states, ui, buttons):
             await asyncio.sleep(interval)
             continue
 
-        lx = cursor_curve(strongest_axis(states, ABS_X, MOVE_DEADZONE))
-        ly = cursor_curve(strongest_axis(states, ABS_Y, MOVE_DEADZONE))
-        x_remainder += lx * MAX_CURSOR_SPEED * dt
-        y_remainder += ly * MAX_CURSOR_SPEED * dt
+        move_x = cursor_curve(strongest_axis(states, ABS_RX, MOVE_DEADZONE))
+        move_y = cursor_curve(strongest_axis(states, ABS_RY, MOVE_DEADZONE))
+        x_remainder += move_x * MAX_CURSOR_SPEED * dt
+        y_remainder += move_y * MAX_CURSOR_SPEED * dt
         emit_x = int(x_remainder)
         emit_y = int(y_remainder)
         emitted = False
@@ -493,10 +493,10 @@ async def mouse_loop(states, ui, buttons):
             y_remainder -= emit_y
             emitted = True
 
-        rx = strongest_axis(states, ABS_RX, SCROLL_DEADZONE)
-        ry = strongest_axis(states, ABS_RY, SCROLL_DEADZONE)
-        hscroll_accumulator += rx * MAX_SCROLL_STEPS_PER_SEC * dt
-        vscroll_accumulator += -ry * MAX_SCROLL_STEPS_PER_SEC * dt
+        scroll_x = strongest_axis(states, ABS_X, SCROLL_DEADZONE)
+        scroll_y = strongest_axis(states, ABS_Y, SCROLL_DEADZONE)
+        hscroll_accumulator += scroll_x * MAX_SCROLL_STEPS_PER_SEC * dt
+        vscroll_accumulator += -scroll_y * MAX_SCROLL_STEPS_PER_SEC * dt
         emit_h = int(hscroll_accumulator)
         emit_v = int(vscroll_accumulator)
 

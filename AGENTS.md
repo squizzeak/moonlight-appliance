@@ -64,7 +64,7 @@ Preserve these invariants unless the user explicitly changes the requirements:
 
 When Moonlight is absent:
 
-- Left stick moves the pointer; right stick scrolls.
+- Right stick moves the pointer and left stick scrolls.
 - A and right shoulder produce left click.
 - Short B and left shoulder produce right click.
 - Holding B for one second closes the focused window.
